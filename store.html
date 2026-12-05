@@ -311,7 +311,7 @@ footer {
 
 const PRODUCTS = [
     ["PROFILE TN210911.1", "File ZIP", 1000, "profile1.zip"],
-    ["SẢN PHẨM ZIP 02", "File ZIP kỹ thuật số số 02", 1000, "sanpham2.zip"]
+    ["wEBSITE SHOP MMO TN210911.2", "File ZIP", 1000, "store1.zip"]
 ];
 
 // ============================================
@@ -455,7 +455,7 @@ function redeemCode() {
 // MUA TỪNG SẢN PHẨM RIÊNG
 // ============================================
 
-function buyProduct(index) {
+async function buyProduct(index) {
     const item = PRODUCTS[index];
 
     if (!item) {
@@ -470,26 +470,49 @@ function buyProduct(index) {
         return;
     }
 
-    if (!confirm("Mua " + name + " với giá " + money(price) + "?")) {
+    if (!confirm(`Mua ${name} với giá ${money(price)}?`)) {
         return;
     }
 
-    const link = document.createElement("a");
-    link.href = "./downloads/" + encodeURIComponent(filename);
-    link.download = filename;
+    // File ZIP nằm trong thư mục "dow" cùng cấp với index.html
+    const fileURL = `./dow/${encodeURIComponent(filename)}`;
 
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
+    try {
+        notify("Đang kiểm tra file...");
 
-    balance -= price;
+        const response = await fetch(fileURL, { cache: "no-store" });
 
-    addHistory("Mua " + name, -price);
+        if (!response.ok) {
+            throw new Error(`Không tải được file (HTTP ${response.status})`);
+        }
 
-    save();
-    updateBalance();
+        const blob = await response.blob();
 
-    notify("Đã ghi nhận giao dịch mua hàng!");
+        if (blob.size === 0) {
+            throw new Error("File tải về bị rỗng");
+        }
+
+        const downloadURL = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = downloadURL;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(downloadURL), 30000);
+
+        // Chỉ trừ số dư sau khi máy chủ trả về file thành công
+        balance -= price;
+        addHistory("Mua " + name, -price);
+        save();
+        updateBalance();
+
+        notify("Đã gửi yêu cầu tải " + filename);
+    } catch (error) {
+        console.error("Lỗi tải sản phẩm:", error);
+        notify("Tải thất bại! Kiểm tra thư mục dow và tên file ZIP.");
+    }
 }
 
 // ============================================
