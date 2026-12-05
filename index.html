@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090a12">
+  <title>Premium Profile</title>
+
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+  <!-- =========================================
+       KHU VỰC DUY NHẤT ĐỂ CHỈNH SỬA PROFILE
+       Mọi thông tin cá nhân đều nằm ở đây.
+  ========================================== -->
+
+  <script>
+    window.PROFILE = {
+
+      // THÔNG TIN CÁ NHÂN
+      name: "Đàm Trọng Nghĩa",
+      username: "@trongnghia1759",
+      bio: "Thu mua và bán lại linh kiện Pc, LapTop, Mobile - Nhận build PC  ✦",
+      location: "Vietnam",
+      status: "Krông  - Lâm Đồng",
+      about: "Xin chào! Mình là Đàm Trọng Nghĩa. Chào mừng bạn đến với không gian cá nhân của mình. Thu mua và bán lại linh kiện Pc, LapTop, Mobile - Nhận build PC  ✦",
+
+      // ẢNH ĐẠI DIỆN VÀ ẢNH BÌA
+      avatar: "./img/imgbo1.jpg",
+      cover: "./img/imgbia.jpg",
+
+      // HUY HIỆU
+      verified: true,
+
+      // THỐNG KÊ
+      stats: {
+        posts: "0",
+        followers: "1.7M",
+        following: "1"
+      },
+
+      // MẠNG XÃ HỘI
+      socials: [
+        {
+          name: "Facebook",
+          icon: "f",
+          url: "https://www.facebook.com/share/1DTyHwumdM/"
+        },
+        {
+          name: "TikTok",
+          icon: "♪",
+          url: "https://www.tiktok.com/@damtrongnghia1759?_r=1&_t=ZS-9BybpORAGTi"
+        },
+        {
+          name: "Locket",
+          icon: "♡",
+          url: "https://locket.cam/damtrongnghia1759"
+        },
+        
+        {
+          name: "Telegram",
+          icon: "➤",
+          url: "t.me/nghia1759"
+        },
+         {
+          name: "Store MMO",
+          icon: "",
+          url: "store.html"
+        }
+      ],
+
+      // THƯ VIỆN ẢNH
+      gallery: [
+        "./img/img1.jpg",
+        "./img/img2.jpg",
+        "./img/img3.jpg"
+      ]
+
+    };
+  </script>
+
+  <!-- =========================================
+       PHẦN HIỂN THỊ - KHÔNG CẦN CHỈNH SỬA
+  ========================================== -->
+
+  <div class="ambient ambient-pink"></div>
+  <div class="ambient ambient-blue"></div>
+  <div class="ambient ambient-purple"></div>
+
+  <main class="page">
+
+    <nav class="navbar">
+      <a class="logo" href="#">N<span>.</span> PROFILE</a>
+
+      <div class="nav-actions">
+        <span class="live-indicator">● ONLINE</span>
+        <button class="round-btn" id="themeBtn">☼</button>
+        <button class="round-btn" id="shareBtn">↗</button>
+      </div>
+    </nav>
+
+    <section class="profile-card">
+
+      <div class="cover">
+        <img id="coverImage" alt="Ảnh bìa">
+        <div class="cover-shade"></div>
+        <div class="cover-caption">PERSONAL UNIVERSE ✦</div>
+      </div>
+
+      <div class="content">
+
+        <div class="profile-top">
+          <div class="avatar-frame">
+            <img id="avatarImage" alt="Ảnh đại diện">
+            <span class="online-dot"></span>
+          </div>
+
+          <button class="contact-btn" id="contactBtn">
+            Contact me ↗
+          </button>
+        </div>
+
+        <div class="identity">
+
+          <div class="name-row">
+            <h1 id="profileName"></h1>
+            <span class="verified" id="verifiedBadge">✓</span>
+            <span class="premium">PREMIUM</span>
+          </div>
+
+          <p class="username" id="profileUsername"></p>
+          <p class="bio" id="profileBio"></p>
+
+          <div class="details">
+            <span>⌖ <b id="profileLocation"></b></span>
+            <span>✧ <b id="profileStatus"></b></span>
+          </div>
+
+        </div>
+
+        <div class="stats">
+
+          <div class="stat">
+            <strong id="statPosts"></strong>
+            <span>POSTS</span>
+          </div>
+
+          <div class="stat">
+            <strong id="statFollowers"></strong>
+            <span>FOLLOWERS</span>
+          </div>
+
+          <div class="stat">
+            <strong id="statFollowing"></strong>
+            <span>FOLLOWING</span>
+          </div>
+
+        </div>
+
+        <section class="social-section">
+
+          <div class="section-title">
+            <div>
+              <span class="eyebrow">LET'S CONNECT</span>
+              <h2>Find me on</h2>
+            </div>
+            <span class="decoration">✦ ✧</span>
+          </div>
+
+          <div class="social-list" id="socialList"></div>
+
+        </section>
+
+        <div class="tabs">
+          <button class="tab active" data-tab="gallery">Gallery</button>
+          <button class="tab" data-tab="about">About me</button>
+        </div>
+
+        <section class="tab-panel active" id="gallery">
+          <div class="gallery-grid" id="galleryGrid"></div>
+        </section>
+
+        <section class="tab-panel" id="about">
+          <div class="about-card">
+            <span class="about-symbol">✧</span>
+            <span class="eyebrow">A LITTLE ABOUT ME</span>
+            <p id="aboutText"></p>
+          </div>
+        </section>
+
+        <footer>
+          <span>MADE WITH ♡</span>
+          <span>© <span id="year"></span> PROFILE</span>
+        </footer>
+
+      </div>
+    </section>
+
+    <p class="bottom-text">
+      YOUR SPACE · YOUR STORY · YOUR IDENTITY
+    </p>
+
+  </main>
+
+  <div class="lightbox" id="lightbox">
+    <button id="closeLightbox">×</button>
+    <img id="lightboxImage" alt="Ảnh phóng to">
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="./script.js"></script>
+
+</body>
+</html>

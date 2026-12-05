@@ -1,0 +1,554 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TTKP MMO STORE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    color: white;
+    background: #080910;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 15% 20%, #ff42a51c, transparent 35%),
+        radial-gradient(circle at 85% 75%, #00d9ff20, transparent 35%);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: #10111bcc;
+    border-bottom: 1px solid #ffffff18;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 900;
+    background: linear-gradient(90deg, #ff55b8, #55eaff);
+    background-clip: text;
+    color: transparent;
+}
+
+.wallet {
+    padding: 12px 18px;
+    border: 1px solid #ff55b866;
+    border-radius: 12px;
+    background: #ff55b811;
+}
+
+.wallet small {
+    display: block;
+    color: #aaa;
+    margin-bottom: 5px;
+}
+
+.wallet strong {
+    color: #55eaff;
+    font-size: 18px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 10px 45px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 6vw, 55px);
+    background: linear-gradient(90deg, #ff55b8, #55eaff);
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #999;
+    line-height: 1.7;
+}
+
+.section-title {
+    font-size: 22px;
+    margin: 28px 0 18px;
+}
+
+.panel {
+    background: #121420;
+    border: 1px solid #ffffff18;
+    border-radius: 16px;
+    padding: 23px;
+    margin-bottom: 25px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin: 12px 0;
+    color: white;
+    background: #090b14;
+    border: 1px solid #343746;
+    border-radius: 9px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #ff55b8;
+}
+
+button {
+    border: none;
+    padding: 13px 20px;
+    border-radius: 9px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    background: linear-gradient(90deg, #f52d9b, #00bfe8);
+    transition: .2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 18px #ff55b866;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.product {
+    padding: 23px;
+    border: 1px solid #ffffff18;
+    border-radius: 16px;
+    background: #131522;
+    transition: .2s;
+}
+
+.product:hover {
+    transform: translateY(-5px);
+    border-color: #ff55b8;
+    box-shadow: 0 0 20px #ff55b822;
+}
+
+.product-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.product h3 {
+    margin-bottom: 10px;
+}
+
+.product p {
+    color: #999;
+    font-size: 14px;
+    min-height: 35px;
+    margin-bottom: 15px;
+}
+
+.price {
+    color: #55eaff;
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.product button {
+    width: 100%;
+}
+
+.history-item {
+    padding: 13px 0;
+    border-bottom: 1px solid #ffffff15;
+    color: #aaa;
+    font-size: 14px;
+}
+
+footer {
+    margin-top: 60px;
+    padding: 25px;
+    text-align: center;
+    border-top: 1px solid #ffffff15;
+    color: #666;
+}
+
+#toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translate(-50%, 100px);
+    background: #171a29;
+    border: 1px solid #55eaff;
+    border-radius: 10px;
+    padding: 14px 20px;
+    transition: .3s;
+    z-index: 99;
+    max-width: 90%;
+    text-align: center;
+}
+
+#toast.show {
+    transform: translate(-50%, 0);
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 15px 5%;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .wallet {
+        padding: 9px 12px;
+    }
+
+    .wallet strong {
+        font-size: 15px;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .hero {
+        padding-top: 40px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MMO STORE</div>
+
+    <div class="wallet">
+        <small>SỐ DƯ VÍ</small>
+        <strong id="balance">0đ</strong>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <h1>MMO STORE</h1>
+        <p>
+            DIGITAL PRODUCTS STORE<br>
+            Nạp tiền – Mua hàng – Tải file tự động
+        </p>
+    </section>
+
+    <h2 class="section-title">💳 NẠP TIỀN</h2>
+
+    <section class="panel">
+        <p style="color:#aaa">Nhập mã nạp tiền của bạn</p>
+
+        <input
+            id="codeInput"
+            type="text"
+            placeholder="Nhập mã nạp..."
+            autocomplete="off"
+        >
+
+        <button onclick="redeemCode()">NẠP NGAY</button>
+    </section>
+
+    <h2 class="section-title">🛒 DANH SÁCH SẢN PHẨM</h2>
+
+    <section class="products" id="productList"></section>
+
+    <h2 class="section-title">📜 LỊCH SỬ GIAO DỊCH</h2>
+
+    <section class="panel" id="history"></section>
+
+</main>
+
+<footer>DamTrongNghia © 2026 | Store MMO</footer>
+
+<div id="toast"></div>
+
+<script>
+
+// ============================================
+// KHU VỰC THÊM / SỬA SẢN PHẨM
+//
+// ["Tên", "Mô tả", Giá, "Tên file ZIP"]
+//
+// Ví dụ thêm:
+// ["TOOL VIP", "Mô tả tool", 5000, "tool.zip"],
+//
+// File ZIP đặt trong thư mục downloads.
+// ============================================
+
+const PRODUCTS = [
+    ["PROFILE TN210911.1", "File ZIP", 1000, "profile1.zip"],
+    ["SẢN PHẨM ZIP 02", "File ZIP kỹ thuật số số 02", 1000, "sanpham2.zip"]
+];
+
+// ============================================
+// MÃ NẠP DEMO - KHÔNG HIỂN THỊ TRÊN GIAO DIỆN
+// ============================================
+
+const RECHARGE_CODES = {
+    "TTKP1K": 1000,
+    "TTKP10K": 10000,
+    "TTKP100K": 100000,
+    "TTKP1M": 1000000
+};
+
+// ============================================
+// HỆ THỐNG DỮ LIỆU DEMO
+// ============================================
+
+const $ = id => document.getElementById(id);
+
+let balance = Number(localStorage.getItem("mmo_balance")) || 0;
+
+let usedCodes = JSON.parse(
+    localStorage.getItem("mmo_used_codes") || "[]"
+);
+
+let historyData = JSON.parse(
+    localStorage.getItem("mmo_history") || "[]"
+);
+
+function money(value) {
+    return Number(value).toLocaleString("vi-VN") + "đ";
+}
+
+function save() {
+    localStorage.setItem("mmo_balance", balance);
+    localStorage.setItem("mmo_used_codes", JSON.stringify(usedCodes));
+    localStorage.setItem("mmo_history", JSON.stringify(historyData));
+}
+
+function notify(message) {
+    $("toast").textContent = message;
+    $("toast").classList.add("show");
+
+    setTimeout(() => {
+        $("toast").classList.remove("show");
+    }, 2600);
+}
+
+function updateBalance() {
+    $("balance").textContent = money(balance);
+}
+
+// ============================================
+// HIỂN THỊ SẢN PHẨM
+// ============================================
+
+function renderProducts() {
+    const list = $("productList");
+    list.innerHTML = "";
+
+    PRODUCTS.forEach((item, index) => {
+        if (
+            !Array.isArray(item) ||
+            item.length !== 4 ||
+            typeof item[0] !== "string" ||
+            !item[0].trim() ||
+            typeof item[1] !== "string" ||
+            !Number.isSafeInteger(item[2]) ||
+            item[2] <= 0 ||
+            typeof item[3] !== "string" ||
+            !item[3].trim()
+        ) {
+            console.warn("Sản phẩm lỗi tại vị trí:", index);
+            return;
+        }
+
+        const card = document.createElement("article");
+        card.className = "product";
+
+        const icon = document.createElement("div");
+        icon.className = "product-icon";
+        icon.textContent = "📦";
+
+        const title = document.createElement("h3");
+        title.textContent = item[0];
+
+        const description = document.createElement("p");
+        description.textContent = item[1];
+
+        const price = document.createElement("div");
+        price.className = "price";
+        price.textContent = money(item[2]);
+
+        const button = document.createElement("button");
+        button.textContent = "MUA HÀNG";
+        button.addEventListener("click", () => buyProduct(index));
+
+        card.append(icon, title, description, price, button);
+        list.appendChild(card);
+    });
+}
+
+// ============================================
+// NẠP MÃ
+// ============================================
+
+function redeemCode() {
+    const code = $("codeInput").value.trim().toUpperCase();
+
+    if (!code) {
+        notify("Vui lòng nhập mã nạp!");
+        return;
+    }
+
+    if (!Object.prototype.hasOwnProperty.call(RECHARGE_CODES, code)) {
+        notify("Mã nạp không hợp lệ!");
+        return;
+    }
+
+    if (usedCodes.includes(code)) {
+        notify("Mã này đã được sử dụng!");
+        return;
+    }
+
+    const amount = RECHARGE_CODES[code];
+
+    balance += amount;
+    usedCodes.push(code);
+
+    addHistory("Nạp tiền demo", amount);
+
+    save();
+    updateBalance();
+
+    $("codeInput").value = "";
+
+    notify("Nạp thành công " + money(amount));
+}
+
+// ============================================
+// MUA TỪNG SẢN PHẨM RIÊNG
+// ============================================
+
+function buyProduct(index) {
+    const item = PRODUCTS[index];
+
+    if (!item) {
+        notify("Không tìm thấy sản phẩm!");
+        return;
+    }
+
+    const [name, description, price, filename] = item;
+
+    if (balance < price) {
+        notify("Số dư không đủ!");
+        return;
+    }
+
+    if (!confirm("Mua " + name + " với giá " + money(price) + "?")) {
+        return;
+    }
+
+    const link = document.createElement("a");
+    link.href = "./downloads/" + encodeURIComponent(filename);
+    link.download = filename;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    balance -= price;
+
+    addHistory("Mua " + name, -price);
+
+    save();
+    updateBalance();
+
+    notify("Đã ghi nhận giao dịch mua hàng!");
+}
+
+// ============================================
+// LỊCH SỬ GIAO DỊCH
+// ============================================
+
+function addHistory(name, amount) {
+    historyData.unshift({
+        name,
+        amount,
+        time: new Date().toLocaleString("vi-VN")
+    });
+
+    historyData = historyData.slice(0, 30);
+
+    renderHistory();
+}
+
+function renderHistory() {
+    const box = $("history");
+
+    if (historyData.length === 0) {
+        box.innerHTML =
+            '<p style="color:#777">Chưa có giao dịch nào.</p>';
+        return;
+    }
+
+    box.innerHTML = "";
+
+    historyData.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "history-item";
+
+        const title = document.createElement("strong");
+        title.textContent = item.name;
+
+        const time = document.createElement("div");
+        time.textContent = item.time;
+
+        const amount = document.createElement("div");
+        amount.style.color =
+            item.amount >= 0 ? "#55eaff" : "#ff6cae";
+
+        amount.textContent =
+            (item.amount > 0 ? "+" : "") + money(item.amount);
+
+        row.append(title, time, amount);
+        box.appendChild(row);
+    });
+}
+
+// ============================================
+// KHỞI ĐỘNG
+// ============================================
+
+updateBalance();
+renderProducts();
+renderHistory();
+
+</script>
+</body>
+</html>
