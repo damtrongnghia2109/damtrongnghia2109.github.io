@@ -1,0 +1,625 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1020">
+
+<title>QR Generator - Tạo mã QR</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: #ff65ae;
+    --blue: #50d9ef;
+    --purple: #a78bfa;
+    --bg: #080e1b;
+    --panel: #111d30;
+    --text: #f4f7ff;
+    --muted: #91a2ba;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(circle at 10% 10%, #263451 0%, transparent 35%),
+        radial-gradient(circle at 90% 90%, #282044 0%, transparent 35%),
+        var(--bg);
+    padding: 25px 15px;
+}
+
+.container {
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    padding: 35px 10px;
+}
+
+.logo {
+    display: inline-block;
+    padding: 9px 20px;
+    border: 1px solid #34516b;
+    border-radius: 30px;
+    color: var(--blue);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+header h1 {
+    margin: 20px 0 12px;
+    font-size: clamp(28px, 5vw, 45px);
+    background: linear-gradient(
+        90deg,
+        var(--pink),
+        var(--purple),
+        var(--blue)
+    );
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+header p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.card {
+    background: linear-gradient(145deg, #192840, #101a2b);
+    border: 1px solid #30425d;
+    border-radius: 22px;
+    padding: 25px;
+    box-shadow: 0 15px 45px #0005;
+}
+
+.card h2 {
+    font-size: 19px;
+    margin-bottom: 22px;
+}
+
+.field {
+    margin-bottom: 20px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #354963;
+    border-radius: 11px;
+    outline: none;
+    background: #0b1526;
+    color: white;
+    font-size: 14px;
+}
+
+input[type="text"]:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px #ff65ae20;
+}
+
+.color-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #0b1526;
+    border: 1px solid #354963;
+    padding: 10px 13px;
+    border-radius: 11px;
+}
+
+input[type="color"] {
+    width: 45px;
+    height: 38px;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.color-value {
+    color: white;
+    font-size: 13px;
+    font-family: monospace;
+}
+
+.button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(
+        90deg,
+        var(--pink),
+        var(--purple)
+    );
+    color: #151222;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.button:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+}
+
+.button:active {
+    transform: scale(.98);
+}
+
+.download {
+    margin-top: 12px;
+    background: linear-gradient(
+        90deg,
+        var(--blue),
+        #72a5ff
+    );
+}
+
+.preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 350px;
+}
+
+.qr-frame {
+    width: 100%;
+    max-width: 320px;
+    aspect-ratio: 1 / 1;
+    padding: 20px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: white;
+    overflow: hidden;
+}
+
+#qrOutput {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#qrOutput canvas,
+#qrOutput img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.placeholder {
+    color: #718096;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.status {
+    min-height: 22px;
+    margin-top: 15px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.note {
+    margin-top: 22px;
+    padding: 16px;
+    border: 1px solid #30425d;
+    background: #111d30;
+    border-radius: 14px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+footer {
+    padding: 30px 10px;
+    text-align: center;
+    color: #71839b;
+    font-size: 12px;
+}
+
+@media (max-width: 700px) {
+    .main {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .preview {
+        min-height: 300px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <div class="logo">QR GENERATOR</div>
+
+    <h1>Tạo mã QR</h1>
+
+    <p>
+        Chuyển đổi đường link thành mã QR nhanh chóng.
+        <br>
+        Tùy chỉnh màu sắc và tải ảnh QR về thiết bị.
+    </p>
+</header>
+
+<main class="main">
+
+    <!-- CẤU HÌNH -->
+
+    <section class="card">
+
+        <h2>⚙️ Cấu hình QR</h2>
+
+        <div class="field">
+            <label for="linkInput">Đường link cần tạo QR</label>
+
+            <input
+                type="text"
+                id="linkInput"
+                placeholder="https://example.com"
+                autocomplete="url"
+            >
+        </div>
+
+        <div class="field">
+            <label>Màu nền QR</label>
+
+            <div class="color-row">
+                <input
+                    type="color"
+                    id="bgColor"
+                    value="#ffffff"
+                >
+
+                <span class="color-value" id="bgValue">
+                    #FFFFFF
+                </span>
+            </div>
+        </div>
+
+        <div class="field">
+            <label>Màu mã QR</label>
+
+            <div class="color-row">
+                <input
+                    type="color"
+                    id="qrColor"
+                    value="#111111"
+                >
+
+                <span class="color-value" id="qrValue">
+                    #111111
+                </span>
+            </div>
+        </div>
+
+        <button class="button" onclick="generateQR()">
+            ✨ TẠO QR
+        </button>
+
+    </section>
+
+
+    <!-- KẾT QUẢ -->
+
+    <section class="card">
+
+        <h2>📱 Kết quả QR</h2>
+
+        <div class="preview">
+
+            <div class="qr-frame" id="qrFrame">
+
+                <div id="qrOutput">
+
+                    <div class="placeholder">
+                        Mã QR sẽ xuất hiện tại đây
+                        <br>
+                        sau khi bạn nhấn TẠO QR
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="status" id="status">
+                Chưa có mã QR
+            </div>
+
+        </div>
+
+        <button
+            class="button download"
+            id="downloadBtn"
+            onclick="downloadQR()"
+            disabled
+            style="opacity:.45;cursor:not-allowed"
+        >
+            ⬇ TẢI QR PNG
+        </button>
+
+    </section>
+
+</main>
+
+
+<div class="note">
+    <strong style="color:#50d9ef">LƯU Ý</strong>
+    <br>
+    Nên sử dụng mã QR màu tối trên nền sáng để dễ quét.
+    <br>
+    Hạn chế chọn hai màu quá giống nhau.
+</div>
+
+
+<footer>
+    QR GENERATOR
+    <br><br>
+    © 2026 - QR Generator
+</footer>
+
+</div>
+
+
+<script>
+
+let generatedCanvas = null;
+let generatedDataURL = null;
+
+
+// HIỂN THỊ MÀU
+
+const bgColor = document.getElementById("bgColor");
+const qrColor = document.getElementById("qrColor");
+
+bgColor.addEventListener("input", function() {
+    document.getElementById("bgValue").textContent =
+        this.value.toUpperCase();
+});
+
+qrColor.addEventListener("input", function() {
+    document.getElementById("qrValue").textContent =
+        this.value.toUpperCase();
+});
+
+
+// KIỂM TRA LINK
+
+function validateLink(value) {
+
+    try {
+        const url = new URL(value);
+
+        return (
+            url.protocol === "http:" ||
+            url.protocol === "https:"
+        );
+
+    } catch {
+        return false;
+    }
+
+}
+
+
+// TẠO QR
+
+function generateQR() {
+
+    const link = document
+        .getElementById("linkInput")
+        .value.trim();
+
+    const background = bgColor.value;
+    const foreground = qrColor.value;
+
+    const output = document.getElementById("qrOutput");
+    const status = document.getElementById("status");
+
+    const downloadBtn = document.getElementById("downloadBtn");
+
+    generatedCanvas = null;
+    generatedDataURL = null;
+
+    downloadBtn.disabled = true;
+    downloadBtn.style.opacity = ".45";
+    downloadBtn.style.cursor = "not-allowed";
+
+    if (!link) {
+        alert("Vui lòng nhập đường link!");
+        return;
+    }
+
+    if (!validateLink(link)) {
+        alert("Link không hợp lệ! Hãy nhập link bắt đầu bằng https:// hoặc http://");
+        return;
+    }
+
+    if (background.toLowerCase() === foreground.toLowerCase()) {
+        alert("Màu nền và màu QR không được giống nhau!");
+        return;
+    }
+
+    output.innerHTML = "";
+
+    output.style.background = background;
+
+    const temp = document.createElement("div");
+
+    temp.style.position = "absolute";
+    temp.style.left = "-9999px";
+
+    document.body.appendChild(temp);
+
+    try {
+
+        new QRCode(temp, {
+            text: link,
+            width: 320,
+            height: 320,
+            colorDark: foreground,
+            colorLight: background,
+            correctLevel: QRCode.CorrectLevel.H
+        });
+
+        status.textContent = "Đang tạo mã QR...";
+
+        setTimeout(() => {
+
+            const sourceCanvas = temp.querySelector("canvas");
+
+            if (!sourceCanvas) {
+
+                status.textContent = "Không thể tạo mã QR.";
+                temp.remove();
+                return;
+
+            }
+
+            // TẠO CANVAS CÓ VÙNG ĐỆM
+
+            const padding = 24;
+            const size = 320;
+
+            const finalCanvas = document.createElement("canvas");
+
+            finalCanvas.width = size + padding * 2;
+            finalCanvas.height = size + padding * 2;
+
+            const ctx = finalCanvas.getContext("2d");
+
+            // NỀN
+
+            ctx.fillStyle = background;
+
+            ctx.fillRect(
+                0,
+                0,
+                finalCanvas.width,
+                finalCanvas.height
+            );
+
+            // VẼ MÃ QR
+
+            ctx.drawImage(
+                sourceCanvas,
+                padding,
+                padding,
+                size,
+                size
+            );
+
+            generatedCanvas = finalCanvas;
+
+            generatedDataURL = finalCanvas.toDataURL("image/png");
+
+            // HIỂN THỊ KẾT QUẢ
+
+            const image = document.createElement("img");
+
+            image.src = generatedDataURL;
+            image.alt = "Mã QR được tạo";
+
+            image.style.width = "100%";
+            image.style.height = "100%";
+            image.style.objectFit = "contain";
+
+            output.innerHTML = "";
+            output.appendChild(image);
+
+            document.getElementById("qrFrame").style.background =
+                background;
+
+            status.textContent = "✓ Tạo mã QR thành công!";
+
+            downloadBtn.disabled = false;
+            downloadBtn.style.opacity = "1";
+            downloadBtn.style.cursor = "pointer";
+
+            temp.remove();
+
+        }, 150);
+
+    } catch (error) {
+
+        status.textContent = "Có lỗi khi tạo mã QR.";
+
+        temp.remove();
+
+        alert("Không thể tạo QR. Vui lòng thử lại.");
+
+    }
+
+}
+
+
+// TẢI QR
+
+function downloadQR() {
+
+    if (!generatedDataURL) {
+        alert("Bạn cần tạo mã QR trước!");
+        return;
+    }
+
+    const link = document.createElement("a");
+
+    link.href = generatedDataURL;
+    link.download = "ma-qr.png";
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
+}
+
+</script>
+
+</body>
+</html>
