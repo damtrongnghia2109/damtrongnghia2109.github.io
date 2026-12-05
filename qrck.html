@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1220">
+
+<title>Kho QR Chuyển Khoản</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: #ff65ae;
+    --blue: #50d9ef;
+    --purple: #a78bfa;
+    --bg: #080e1b;
+    --panel: #111d30;
+    --text: #f4f7ff;
+    --muted: #91a2ba;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background:
+        radial-gradient(circle at 10% 10%, #263451 0%, transparent 35%),
+        radial-gradient(circle at 90% 90%, #282044 0%, transparent 35%),
+        var(--bg);
+    color: var(--text);
+}
+
+/* HEADER */
+
+header {
+    text-align: center;
+    padding: 55px 15px 35px;
+}
+
+.logo {
+    display: inline-block;
+    color: var(--blue);
+    border: 1px solid #34516b;
+    border-radius: 30px;
+    padding: 9px 18px;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+header h1 {
+    font-size: clamp(28px, 5vw, 44px);
+    margin: 20px 0 12px;
+    background: linear-gradient(
+        90deg,
+        var(--pink),
+        var(--purple),
+        var(--blue)
+    );
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+header p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* CONTAINER */
+
+.container {
+    width: 92%;
+    max-width: 1000px;
+    margin: auto;
+    padding-bottom: 50px;
+}
+
+/* QR GRID */
+
+.qr-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+/* CARD */
+
+.qr-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        145deg,
+        #192840,
+        #101a2b
+    );
+    border: 1px solid #30425d;
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 15px 45px #0005;
+    transition: .3s;
+}
+
+.qr-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--pink);
+    box-shadow: 0 15px 45px #ff65ae20;
+}
+
+.qr-card h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.qr-card .description {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+/* QR IMAGE - LUÔN LUÔN HÌNH VUÔNG */
+
+.qr-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.qr-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* BUTTON */
+
+.button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-top: 17px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(
+        90deg,
+        var(--pink),
+        var(--purple)
+    );
+    color: #151222;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.button:hover {
+    filter: brightness(1.12);
+    transform: scale(1.02);
+}
+
+.button:active {
+    transform: scale(.98);
+}
+
+/* NOTE */
+
+.note {
+    margin-top: 28px;
+    padding: 18px;
+    background: #111d30;
+    border: 1px solid #30425d;
+    border-radius: 15px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.note strong {
+    color: var(--blue);
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px 10px 35px;
+    color: #71839b;
+    font-size: 12px;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    header {
+        padding-top: 38px;
+    }
+
+    .qr-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .qr-card {
+        padding: 19px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        QR CHUYỂN KHOẢN
+    </div>
+
+    <h1>QR chuyển khoản</h1>
+
+    <p>
+        Quét mã QR để chuyển khoản nhanh chóng và tiện lợi.
+        <br>
+        Vui lòng chọn đúng mã ngân hàng.
+    </p>
+
+</header>
+
+<main class="container">
+
+    <section class="qr-grid">
+
+        <!-- QR TP BANK -->
+
+        <div class="qr-card">
+
+            <h2>TP BANK</h2>
+
+            <p class="description">
+                TP BANK
+            </p>
+
+            <div class="qr-image">
+
+                <img
+                    src="./img/ck/tpbank.jpg"
+                    alt="Mã QR TP BANK"
+                    onerror="this.style.display='none'; this.parentElement.innerHTML='<p style=color:#555;text-align:center;padding:20px>Không tìm thấy ảnh TP BANK</p>';"
+                >
+
+            </div>
+
+            <button
+                class="button"
+                onclick="downloadQR('./img/ck/tpbank.jpg', 'tpbank.jpg')">
+
+                Tải QR
+
+            </button>
+
+        </div>
+
+
+        <!-- QR ZALO PAY -->
+
+        <div class="qr-card">
+
+            <h2>ZALO PAY</h2>
+
+            <p class="description">
+                ZALO PAY
+            </p>
+
+            <div class="qr-image">
+
+                <img
+                    src="./img/ck/zalopay.jpg"
+                    alt="Mã QR ZALO PAY"
+                    onerror="this.style.display='none'; this.parentElement.innerHTML='<p style=color:#555;text-align:center;padding:20px>Không tìm thấy ảnh ZALO PAY</p>';"
+                >
+
+            </div>
+
+            <button
+                class="button"
+                onclick="downloadQR('./img/ck/zalopay.jpg', 'zalopay.jpg')">
+
+                Tải QR
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <div class="note">
+
+        <strong>LƯU Ý</strong>
+
+        <br>
+
+        Vui lòng kiểm tra thông tin người nhận
+        trước khi xác nhận giao dịch.
+
+        <br>
+
+        Chỉ sử dụng mã QR chính thức của website.
+
+    </div>
+
+</main>
+
+
+<footer>
+
+    QR Ngan Hang
+
+    <br><br>
+
+    © 2026 - Dam Trong Nghia
+
+</footer>
+
+
+<script>
+
+// TẢI ẢNH QR
+
+async function downloadQR(url, filename) {
+
+    try {
+
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error("Không tìm thấy ảnh QR");
+        }
+
+        const blob = await response.blob();
+
+        const imageURL = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = imageURL;
+
+        link.download = filename;
+
+        document.body.appendChild(link);
+
+        link.click();
+
+        link.remove();
+
+        setTimeout(() => {
+            URL.revokeObjectURL(imageURL);
+        }, 1500);
+
+    } catch (error) {
+
+        alert("Không thể tải ảnh QR. Vui lòng kiểm tra file ảnh.");
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
